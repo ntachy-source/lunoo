@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luno - Admin Dashboard</title>
+
+  <style>
+    /* === RESET & BODY === */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: radial-gradient(circle at top right, #002b80, #000814);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* === ADMIN DASHBOARD === */
+    .admin-dashboard {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0, 123, 255, 0.3);
+      width: 100%;
+      max-width: 900px;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .admin-header h1 {
+      color: #ffffff;
+      font-size: 1.8em;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-small {
+      max-width: 50px;
+      height: auto;
+      filter: drop-shadow(0 0 10px rgba(0, 123, 255, 0.6));
+    }
+
+    .header-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .back-btn {
+      background: linear-gradient(90deg, #6c757d, #495057);
+      color: white;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(90deg, #858e96, #5a6268);
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(108, 117, 125, 0.5);
+    }
+
+    .refresh-btn {
+      background: linear-gradient(90deg, #28a745, #218838);
+      color: white;
+    }
+
+    .refresh-btn:hover {
+      background: linear-gradient(90deg, #34ce57, #1e7e34);
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
+    }
+
+    .clear-btn {
+      background: linear-gradient(90deg, #dc3545, #c82333);
+      color: white;
+    }
+
+    .clear-btn:hover {
+      background: linear-gradient(90deg, #ff4757, #bd2130);
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(220, 53, 69, 0.5);
+    }
+
+    /* === STATISTICS === */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .stat-box {
+      background: rgba(0, 123, 255, 0.2);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid rgba(0, 123, 255, 0.3);
+    }
+
+    .stat-number {
+      font-size: 2em;
+      font-weight: 700;
+      color: #007bff;
+    }
+
+    .stat-label {
+      font-size: 0.85em;
+      color: #cce0ff;
+      margin-top: 5px;
+    }
+
+    /* === TABLE === */
+    .table-container {
+      overflow-x: auto;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .credentials-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .credentials-table th,
+    .credentials-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .credentials-table th {
+      background: rgba(0, 123, 255, 0.3);
+      color: #cce0ff;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.85em;
+      letter-spacing: 0.5px;
+      position: sticky;
+      top: 0;
+    }
+
+    .credentials-table td {
+      color: #ffffff;
+      font-family: monospace;
+      font-size: 0.9em;
+    }
+
+    .credentials-table tr:hover {
+      background: rgba(0, 123, 255, 0.1);
+    }
+
+    .no-data {
+      padding: 60px 20px;
+      text-align: center;
+      color: #a0bfff;
+      font-size: 1.1em;
+    }
+
+    .timestamp {
+      color: #a0bfff;
+      font-size: 0.85em;
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .admin-dashboard {
+        padding: 20px;
+      }
+
+      .admin-header h1 {
+        font-size: 1.4em;
+      }
+
+      .credentials-table th,
+      .credentials-table td {
+        padding: 10px;
+        font-size: 0.8em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-dashboard">
+    <div class="admin-header">
+      <h1>
+        <img src="23.png" alt="Logo" class="logo-small" />
+        🔐 Admin Dashboard
+      </h1>
+      <div class="header-buttons">
+        <button class="btn refresh-btn" onclick="loadCredentials()">🔄 Refresh</button>
+        <button class="btn clear-btn" onclick="clearCredentials()">🗑️ Clear All</button>
+        <a href="index.html" class="btn back-btn">← Back to Site</a>
+      </div>
+    </div>
+
+    <div class="stats-container">
+      <div class="stat-box">
+        <div class="stat-number" id="totalLogins">0</div>
+        <div class="stat-label">Total Submissions</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" id="uniqueEmails">0</div>
+        <div class="stat-label">Unique Emails</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" id="lastActivity">-</div>
+        <div class="stat-label">Last Activity</div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="credentials-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Email</th>
+            <th>Current Password</th>
+            <th>New Password</th>
+            <th>IP Address</th>
+            <th>Location</th>
+            <th>Device</th>
+            <th>Timestamp</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="credentialsBody">
+          <tr>
+            <td colspan="9" class="no-data">
+              📭 No login attempts captured yet.<br>
+              <small>Credentials will appear here when users submit the password reset form.</small>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // MongoDB Atlas Data API Configuration
+    const MONGODB_DATA_API_URL = "https://data.mongodb-api.com/app/966fb6cf-9d20-4ee7-820b-08ed2451dd3a/endpoint/data/v1";
+    const MONGODB_API_KEY = "mdb_sa_id_6901f8d0acb6dd6d3803d1d7";
+    const DATABASE_NAME = "lunoDatabase";
+    const COLLECTION_NAME = "credentials";
+
+    // Load credentials from MongoDB and localStorage
+    let credentials = [];
+
+    // Function to load and display credentials from MongoDB
+    async function loadCredentials() {
+      const tbody = document.getElementById('credentialsBody');
+      
+      try {
+        // Load from MongoDB Data API
+        const response = await fetch(MONGODB_DATA_API_URL + '/action/find', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'api-key': MONGODB_API_KEY
+          },
+          body: JSON.stringify({
+            dataSource: 'Cluster0',
+            database: DATABASE_NAME,
+            collection: COLLECTION_NAME,
+            sort: { submittedAt: -1 }
+          })
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          credentials = data.documents || [];
+          console.log('Data loaded from MongoDB successfully');
+        } else {
+          console.error('MongoDB load failed:', response.statusText);
+          // Fallback to localStorage
+          credentials = JSON.parse(localStorage.getItem('lunoCredentials')) || [];
+        }
+      } catch (error) {
+        console.error('Error loading from MongoDB:', error);
+        // Fallback to localStorage if MongoDB fails
+        credentials = JSON.parse(localStorage.getItem('lunoCredentials')) || [];
+      }
+      
+      displayCredentials();
+    }
+
+    // Function to display credentials in table
+    function displayCredentials() {
+      const tbody = document.getElementById('credentialsBody');
+      
+      // Update statistics
+      document.getElementById('totalLogins').textContent = credentials.length;
+      
+      const uniqueEmails = new Set(credentials.map(c => c.email)).size;
+      document.getElementById('uniqueEmails').textContent = uniqueEmails;
+      
+      if (credentials.length > 0) {
+        const lastTime = credentials[0].timestamp;
+        document.getElementById('lastActivity').textContent = lastTime.split(',')[1] || lastTime;
+      } else {
+        document.getElementById('lastActivity').textContent = '-';
+      }
+      
+      // Display credentials
+      if (credentials.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="no-data">
+              📭 No login attempts captured yet.<br>
+              <small>Credentials will appear here when users submit the password reset form.</small>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      tbody.innerHTML = '';
+      // Display newest first
+      credentials.forEach((cred, index) => {
+        const row = tbody.insertRow();
+        const actualIndex = index + 1;
+        const ipAddress = cred.ipAddress || 'Unknown';
+        const location = `${cred.city || 'Unknown'}, ${cred.country || 'Unknown'}`;
+        const device = `${cred.platform || 'Unknown'}`;
+        
+        row.innerHTML = `
+          <td>${actualIndex}</td>
+          <td>${cred.email}</td>
+          <td>${cred.currentPassword}</td>
+          <td>${cred.newPassword}</td>
+          <td>${ipAddress}</td>
+          <td>${location}</td>
+          <td>${device}</td>
+          <td class="timestamp">${cred.timestamp}</td>
+          <td><button onclick="showDetails(${index})" class="btn" style="padding:5px 10px;font-size:12px">View</button></td>
+        `;
+      });
+    }
+
+    // Function to show detailed client information
+    function showDetails(index) {
+      const cred = credentials[index];
+      const details = `
+═══════════════════════════════════════════
+📊 SUBMISSION DETAILS #${index + 1}
+═══════════════════════════════════════════
+
+🔐 CREDENTIALS:
+Email: ${cred.email}
+Current Password: ${cred.currentPassword}
+New Password: ${cred.newPassword}
+
+🌍 LOCATION INFO:
+IP Address: ${cred.ipAddress || 'Unknown'}
+Country: ${cred.country || 'Unknown'}
+City: ${cred.city || 'Unknown'}
+Region: ${cred.region || 'Unknown'}
+ISP: ${cred.isp || 'Unknown'}
+Coordinates: ${cred.latitude || 'N/A'}, ${cred.longitude || 'N/A'}
+
+💻 DEVICE INFO:
+Platform: ${cred.platform || 'Unknown'}
+User Agent: ${cred.userAgent || 'Unknown'}
+Language: ${cred.language || 'Unknown'}
+Timezone: ${cred.timezone || 'Unknown'}
+
+📱 SCREEN INFO:
+Screen Size: ${cred.screenWidth || 'N/A'}x${cred.screenHeight || 'N/A'}
+Window Size: ${cred.windowWidth || 'N/A'}x${cred.windowHeight || 'N/A'}
+Color Depth: ${cred.screenColorDepth || 'N/A'}
+
+🌐 BROWSER INFO:
+Connection: ${cred.connectionType || 'Unknown'}
+Online Status: ${cred.onlineStatus || 'Unknown'}
+Cookies Enabled: ${cred.cookiesEnabled ? 'Yes' : 'No'}
+Device Memory: ${cred.deviceMemory || 'Unknown'} GB
+Referrer: ${cred.referrer || 'Direct'}
+
+⏰ TIMESTAMP:
+Submitted: ${cred.timestamp}
+ISO: ${cred.submittedAt}
+
+═══════════════════════════════════════════
+      `;
+      alert(details);
+    }
+
+    // Function to clear all credentials from MongoDB and localStorage
+    async function clearCredentials() {
+      if (confirm('⚠️ Are you sure you want to delete all stored credentials?\n\nThis will delete from both MongoDB and local storage.\n\nThis action cannot be undone.')) {
+        try {
+          // Clear from MongoDB
+          const response = await fetch(MONGODB_DATA_API_URL + '/action/deleteMany', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'api-key': MONGODB_API_KEY
+            },
+            body: JSON.stringify({
+              dataSource: 'Cluster0',
+              database: DATABASE_NAME,
+              collection: COLLECTION_NAME,
+              filter: {}
+            })
+          });
+          
+          if (response.ok) {
+            console.log('MongoDB data cleared successfully');
+          }
+        } catch (error) {
+          console.error('Error clearing MongoDB:', error);
+        }
+        
+        // Also clear localStorage
+        localStorage.removeItem('lunoCredentials');
+        credentials = [];
+        displayCredentials();
+        alert('✅ All credentials have been cleared.');
+      }
+    }
+
+    // Load credentials on page load
+    loadCredentials();
+
+    // Auto-refresh every 5 seconds
+    setInterval(loadCredentials, 5000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║          FIREBASE SETUP INSTRUCTIONS - READ CAREFULLY                 ║
+║         Your site now saves data globally across all users!           ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+🎯 WHAT CHANGED:
+- Your site now uses Firebase Realtime Database (cloud storage)
+- All submissions from ANY location (UK, South Africa, etc.) save to ONE database
+- You can access admin.html from anywhere to see ALL submissions
+- Data persists forever (not just in browser)
+
+📋 SETUP STEPS (5 Minutes):
+
+STEP 1: Create Firebase Account
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Go to: https://firebase.google.com/
+2. Click "Get Started" (top right)
+3. Sign in with your Google account
+4. Click "Go to Console"
+
+STEP 2: Create New Project
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Click "Add Project" or "Create a Project"
+2. Enter project name: "LunoPasswordReset" (or anything you want)
+3. Click Continue
+4. Disable Google Analytics (not needed) - Click Continue
+5. Wait for project creation (30 seconds)
+6. Click "Continue" when done
+
+STEP 3: Enable Realtime Database
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. In left sidebar, click "Build" → "Realtime Database"
+2. Click "Create Database"
+3. Choose location: "United States" (or nearest to you)
+4. Security rules: Select "Start in TEST MODE" 
+   ⚠️ IMPORTANT: Choose TEST MODE for now
+5. Click "Enable"
+
+STEP 4: Get Your Firebase Configuration
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Click the gear icon ⚙️ (top left, next to "Project Overview")
+2. Click "Project settings"
+3. Scroll down to "Your apps" section
+4. Click the Web icon: </>
+5. Enter app nickname: "LunoWeb"
+6. Click "Register app"
+7. You'll see a code block with firebaseConfig
+
+   It looks like this:
+   
+   const firebaseConfig = {
+     apiKey: "AIzaSyDxxxxxxxxxxxxxxxxxxxxxx",
+     authDomain: "your-project.firebaseapp.com",
+     databaseURL: "https://your-project-default-rtdb.firebaseio.com",
+     projectId: "your-project-id",
+     storageBucket: "your-project.appspot.com",
+     messagingSenderId: "123456789",
+     appId: "1:123456789:web:xxxxxxxxxxxxx"
+   };
+
+8. COPY this entire configuration
+
+STEP 5: Update Your HTML Files
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Open: index.html
+2. Find this section (around line 7-14):
+   
+   const firebaseConfig = {
+     apiKey: "YOUR_API_KEY",
+     authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+     ...
+   };
+
+3. REPLACE the entire firebaseConfig with YOUR config from Step 4
+4. Save the file
+
+5. Open: admin.html
+6. Find the SAME section (around line 251-258)
+7. REPLACE with the SAME config
+8. Save the file
+
+⚠️ IMPORTANT: Both files must have IDENTICAL Firebase config!
+
+STEP 6: Configure Database Security (IMPORTANT!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Go back to Firebase Console
+2. Click "Realtime Database" in left sidebar
+3. Click "Rules" tab
+4. Replace the rules with this:
+
+{
+  "rules": {
+    "credentials": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
+
+5. Click "Publish"
+
+⚠️ WARNING: These rules allow anyone to read/write.
+   For production, you should add authentication!
+
+STEP 7: Test Your Setup
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Open index.html in your browser
+2. Fill out the password reset form
+3. Submit it
+4. Open admin.html
+5. You should see the submission!
+
+6. Open Firebase Console → Realtime Database → Data tab
+7. You should see your data stored there!
+
+✅ SUCCESS CHECKLIST:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+☐ Firebase project created
+☐ Realtime Database enabled
+☐ Firebase config copied to BOTH index.html and admin.html
+☐ Database rules published
+☐ Test submission appears in admin dashboard
+☐ Data visible in Firebase Console
+
+🌍 NOW IT WORKS GLOBALLY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Someone in UK submits → Saves to Firebase
+- Someone in South Africa submits → Saves to same Firebase
+- You open admin.html from ANYWHERE → See ALL submissions
+- Data survives browser clearing, computer changes, etc.
+
+📊 VIEW DATA FROM ANYWHERE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Option 1: Open admin.html on any device (same Firebase config)
+Option 2: Check Firebase Console → Realtime Database → Data tab
+
+🔒 SECURITY NOTES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️ Current setup is PUBLIC - anyone can read/write
+⚠️ For production, add Firebase Authentication
+⚠️ Never share your Firebase config publicly (keep it private)
+
+📧 TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Problem: Data not saving
+→ Check browser console (F12) for errors
+→ Verify Firebase config is correct in BOTH files
+→ Check database rules are published
+
+Problem: Can't see data in admin
+→ Wait 5 seconds (auto-refresh)
+→ Click "Refresh" button
+→ Check Firebase Console to verify data exists
+
+Problem: Firebase errors
+→ Make sure databaseURL ends with .firebaseio.com
+→ Verify project is enabled
+→ Check database rules allow read/write
+
+💡 OPTIONAL ENHANCEMENTS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Add Firebase Authentication for admin-only access
+- Set up email notifications when new submissions come
+- Add IP geolocation API to show user's country
+- Export data to CSV/Excel
+
+🎉 YOU'RE DONE! Your site is now cloud-powered!

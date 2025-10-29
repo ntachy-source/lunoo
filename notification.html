@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luno - Password Update Confirmation</title>
+
+  <style>
+    /* === RESET & BODY === */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: radial-gradient(circle at top right, #002b80, #000814);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* === NOTIFICATION CONTAINER === */
+    .notification-container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      padding: 50px 40px;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0, 123, 255, 0.3);
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    /* === LOGO === */
+    .logo-container {
+      margin-bottom: 30px;
+      animation: glowPulse 3s infinite ease-in-out;
+    }
+
+    .logo-container img {
+      max-width: 150px;
+      height: auto;
+      filter: drop-shadow(0 0 10px rgba(0, 123, 255, 0.6));
+    }
+
+    /* === SUCCESS ICON === */
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 25px;
+      background: linear-gradient(135deg, #28a745, #20c997);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      animation: scaleIn 0.5s ease-out;
+      box-shadow: 0 0 20px rgba(40, 167, 69, 0.4);
+    }
+
+    /* === HEADINGS === */
+    h1 {
+      color: #ffffff;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* === MESSAGE === */
+    .message {
+      color: #cce0ff;
+      font-size: 1.05em;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .highlight {
+      color: #ffd700;
+      font-weight: 600;
+      font-size: 1.1em;
+    }
+
+    /* === INFO BOX === */
+    .info-box {
+      background: rgba(0, 123, 255, 0.15);
+      border: 2px solid rgba(0, 123, 255, 0.3);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 25px 0;
+    }
+
+    .info-box p {
+      color: #a0bfff;
+      font-size: 0.95em;
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+
+    .info-box strong {
+      color: #ffffff;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* === TIMER === */
+    .timer-box {
+      background: rgba(255, 215, 0, 0.1);
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      border-radius: 10px;
+      padding: 15px;
+      margin: 20px 0;
+    }
+
+    .timer {
+      font-size: 2em;
+      font-weight: 700;
+      color: #ffd700;
+      margin: 10px 0;
+      font-family: 'Courier New', monospace;
+    }
+
+    .timer-label {
+      color: #cce0ff;
+      font-size: 0.9em;
+    }
+
+    /* === BUTTON === */
+    .back-btn {
+      background: linear-gradient(90deg, #007bff, #0056b3);
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0, 123, 255, 0.4);
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(90deg, #3399ff, #0047a3);
+      transform: scale(1.03);
+      box-shadow: 0 0 20px rgba(0, 123, 255, 0.7);
+    }
+
+    /* === ANIMATIONS === */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes glowPulse {
+      0% {
+        filter: drop-shadow(0 0 5px rgba(0, 123, 255, 0.4));
+      }
+      50% {
+        filter: drop-shadow(0 0 15px rgba(0, 123, 255, 0.8));
+      }
+      100% {
+        filter: drop-shadow(0 0 5px rgba(0, 123, 255, 0.4));
+      }
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .notification-container {
+        padding: 40px 25px;
+      }
+
+      h1 {
+        font-size: 1.5em;
+      }
+
+      .message {
+        font-size: 1em;
+      }
+
+      .timer {
+        font-size: 1.6em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="notification-container">
+    <div class="logo-container">
+      <img src="23.png" alt="Luno Logo" />
+    </div>
+
+    <div class="success-icon">
+      ✓
+    </div>
+
+    <h1>Password Update Request Received!</h1>
+
+    <p class="message">
+      Your password change request has been successfully submitted and is currently under review.
+    </p>
+
+    <div class="timer-box">
+      <div class="timer-label">Review Period</div>
+      <div class="timer" id="countdown">24:00:00</div>
+      <div class="timer-label">Hours Remaining</div>
+    </div>
+
+    <div class="info-box">
+      <strong>⏳ What happens next?</strong>
+      <p>
+        Our security team will review your password change request within the next <span class="highlight">24 hours</span>.
+      </p>
+      <p>
+        You will receive a confirmation email once the review is complete and your new password is activated.
+      </p>
+      <p>
+        Please do not attempt to log in with your new password until you receive the confirmation email.
+      </p>
+    </div>
+
+    <div class="info-box">
+      <strong>📧 Need Help?</strong>
+      <p>
+        If you have any questions or concerns, please contact our support team.
+      </p>
+    </div>
+
+    <a href="index.html" class="back-btn">← Back to Home</a>
+  </div>
+
+  <script>
+    // Get the end time from localStorage or set it
+    let endTime = localStorage.getItem('reviewEndTime');
+    
+    if (!endTime) {
+      // Set end time to 24 hours from now
+      endTime = new Date().getTime() + (24 * 60 * 60 * 1000);
+      localStorage.setItem('reviewEndTime', endTime);
+    }
+
+    // Countdown timer function
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = endTime - now;
+
+      if (distance < 0) {
+        document.getElementById('countdown').textContent = '00:00:00';
+        localStorage.removeItem('reviewEndTime');
+        return;
+      }
+
+      const hours = Math.floor(distance / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('countdown').textContent = 
+        String(hours).padStart(2, '0') + ':' + 
+        String(minutes).padStart(2, '0') + ':' + 
+        String(seconds).padStart(2, '0');
+    }
+
+    // Update countdown every second
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Clear old review time when returning to home
+    setTimeout(() => {
+      localStorage.removeItem('reviewEndTime');
+    }, 24 * 60 * 60 * 1000);
+  </script>
+</body>
+</html>
